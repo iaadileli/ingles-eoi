@@ -57,12 +57,14 @@
     const h = (location.hash || '#/').replace(/^#/, '');
     const m = h.match(/^\/dia\/(\d+)$/);
     if (m) return { view: 'day', dia: parseInt(m[1], 10) };
+    if (h === '/verbos') return { view: 'verbs' };
     return { view: 'home' };
   }
 
   function render() {
     const route = parseHash();
     if (route.view === 'day') renderDay(route.dia);
+    else if (route.view === 'verbs') renderVerbs();
     else renderHome();
   }
 
@@ -101,6 +103,51 @@
     const done = totalDone();
     document.getElementById('progressDone').textContent = done;
     document.getElementById('progressBar').style.width = (done / 21 * 100) + '%';
+    window.scrollTo({ top: 0 });
+  }
+
+  // ---------- Verbs reference ----------
+  function renderVerbs() {
+    topTitle.textContent = 'Verbos irregulares';
+    backBtn.hidden = false;
+    const tpl = document.getElementById('tpl-verbs').content.cloneNode(true);
+    app.innerHTML = '';
+    app.appendChild(tpl);
+
+    const container = document.getElementById('verbGroups');
+    const totalVerbs = VERB_GROUPS.reduce((n, g) => n + g.verbs.length, 0);
+
+    VERB_GROUPS.forEach(group => {
+      const groupEl = document.createElement('section');
+      groupEl.className = `verb-group group-${group.color}`;
+      const rows = group.verbs.map(v => `
+        <tr class="${v.source === 'extra' ? 'is-extra' : ''}">
+          <td class="v-inf">${v.inf}</td>
+          <td class="v-past">${v.past}</td>
+          <td class="v-pp">${v.pp}</td>
+          <td class="v-es">${v.es}</td>
+        </tr>`).join('');
+      groupEl.innerHTML = `
+        <header class="vg-head">
+          <h3>${group.name}</h3>
+          <span class="vg-pattern">${group.pattern}</span>
+        </header>
+        <p class="vg-desc">${group.description}</p>
+        <div class="vg-table-wrap">
+          <table class="vg-table">
+            <thead><tr><th>Infinitive</th><th>Past</th><th>Participle</th><th>Español</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <p class="vg-count">${group.verbs.length} verbos</p>`;
+      container.appendChild(groupEl);
+    });
+
+    const totalEl = document.createElement('p');
+    totalEl.className = 'verbs-total';
+    totalEl.textContent = `Total: ${totalVerbs} verbos · ${VERB_GROUPS.length} grupos`;
+    container.appendChild(totalEl);
+
     window.scrollTo({ top: 0 });
   }
 

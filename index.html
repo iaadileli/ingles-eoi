@@ -32,6 +32,15 @@
       </div>
     </div>
 
+    <a href="#/verbos" class="ref-card">
+      <div class="ref-icon">📚</div>
+      <div class="ref-meta">
+        <div class="ref-title">Verbos irregulares</div>
+        <div class="ref-sub">~80 verbos agrupados por patrón · referencia rápida</div>
+      </div>
+      <div class="ref-arrow">›</div>
+    </a>
+
     <h2 class="week-h">Semana 1 · Bases B1</h2>
     <ul class="day-list" data-week="1"></ul>
 
@@ -42,6 +51,18 @@
     <ul class="day-list" data-week="3"></ul>
 
     <p class="footer-note">Pega tus respuestas en Claude Code para que te corrija con explicación.</p>
+  </section>
+</template>
+
+<template id="tpl-verbs">
+  <section class="verbs">
+    <div class="verbs-intro">
+      <p class="eyebrow">Referencia</p>
+      <h2>Verbos irregulares</h2>
+      <p class="porque">Agrupados por <strong>patrón fonético</strong>, no por orden alfabético. Tu memoria los retiene mucho mejor así. Los marcados con <span class="extra-dot"></span> son ampliación B1; el resto vienen del vídeo original.</p>
+    </div>
+    <div id="verbGroups"></div>
+    <p class="footer-note">Truco: lee en voz alta cada terna. El ritmo te ayuda a retenerlas.</p>
   </section>
 </template>
 
@@ -68,6 +89,7 @@
 <div id="toast" class="copy-toast" role="status" aria-live="polite">Copiado al portapapeles</div>
 
 <script src="lessons.js"></script>
+<script src="verbs.js"></script>
 <script src="app.js"></script>
 <script>
 if ('serviceWorker' in navigator) {

@@ -447,6 +447,163 @@ main {
   border: 2px solid #fff;
 }
 
+/* ============ Reference card (home) ============ */
+.ref-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  margin-bottom: 0.5rem;
+  border-left: 4px solid #b8924b;
+}
+.ref-card:active { transform: scale(0.99); }
+.ref-icon {
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  background: #fff5e6;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ref-meta { flex: 1; }
+.ref-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.15rem; }
+.ref-sub { font-size: 0.78rem; color: #8b7a64; }
+.ref-arrow { font-size: 1.6rem; color: #b8924b; font-weight: 300; line-height: 1; }
+
+/* ============ Verbs page ============ */
+.verbs-intro {
+  text-align: center;
+  padding: 0.5rem 0 1.5rem;
+}
+.verbs-intro h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1d4e89;
+  margin: 0.4rem 0 0.6rem;
+}
+.extra-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b8924b;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+.verb-group {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.1rem 1rem 0.85rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  border-top: 6px solid #ccc;
+}
+.vg-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+.vg-head h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+.vg-pattern {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #f0e6d2;
+  color: #5a4d3e;
+  white-space: nowrap;
+}
+.vg-desc {
+  font-size: 0.85rem;
+  color: #6b5d4e;
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+.vg-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -0.25rem;
+}
+.vg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.vg-table th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #8b7a64;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 2px solid #f0e6d2;
+}
+.vg-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #f5efe2;
+  vertical-align: top;
+}
+.vg-table td.v-inf, .vg-table td.v-past, .vg-table td.v-pp {
+  font-weight: 600;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #1d4e89;
+  white-space: nowrap;
+}
+.vg-table td.v-past { color: #b8551e; }
+.vg-table td.v-pp { color: #4a7c3e; }
+.vg-table td.v-es { color: #5a4d3e; font-size: 0.85rem; }
+.vg-table tr.is-extra td.v-inf::before {
+  content: "•";
+  color: #b8924b;
+  margin-right: 4px;
+  font-weight: 900;
+}
+.vg-count {
+  text-align: right;
+  font-size: 0.75rem;
+  color: #b8a48a;
+  margin-top: 0.4rem;
+}
+
+/* Colores por grupo (top border) */
+.group-ninjas    { border-top-color: #6bc4e6; }
+.group-waltz     { border-top-color: #f0d853; }
+.group-ght       { border-top-color: #a8d65c; }
+.group-trillizos { border-top-color: #6bc4e6; }
+.group-capicua   { border-top-color: #f5a3c4; }
+.group-campeones { border-top-color: #f0d853; }
+.group-flow      { border-top-color: #a8d65c; }
+.group-en        { border-top-color: #b58df0; }
+.group-caos      { border-top-color: #e87a5a; }
+
+.verbs-total {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b5d4e;
+  margin-top: 1.5rem;
+  padding: 0.85rem;
+  background: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
 /* ============ Responsive small tweaks ============ */
 @media (max-width: 380px) {
   .hero-title { font-size: 1.5rem; }
