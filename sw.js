@@ -1,5 +1,5 @@
 // Service Worker — cache offline-first del shell + lecciones
-const CACHE = 'eoi-b1-v1';
+const CACHE = 'eoi-b1-v2';
 const ASSETS = [
   './',
   './index.html',

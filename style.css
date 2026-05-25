@@ -344,6 +344,109 @@ main {
   pointer-events: none;
 }
 
+/* ============ Answer textareas ============ */
+.answer-block {
+  margin: 1.25rem 0 0.5rem;
+  background: #faf6ed;
+  border-left: 4px solid #b8924b;
+  padding: 0.85rem 1rem 0.65rem;
+  border-radius: 8px;
+}
+.answer-block label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #b8924b;
+  margin-bottom: 0.45rem;
+}
+.answer-input {
+  width: 100%;
+  min-height: 130px;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid #e6dcc8;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background: #fff;
+  color: inherit;
+  resize: vertical;
+  -webkit-appearance: none;
+}
+.answer-input:focus {
+  outline: none;
+  border-color: #1d4e89;
+  box-shadow: 0 0 0 3px rgba(29, 78, 137, 0.12);
+}
+.answer-saved {
+  font-size: 0.72rem;
+  color: #4a9c3e;
+  margin-top: 0.3rem;
+  opacity: 0;
+  transition: opacity 0.25s;
+  height: 0.95rem;
+}
+.answer-saved.visible { opacity: 1; }
+
+/* ============ Copy button + toast ============ */
+.copy-btn {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0 0.6rem;
+  padding: 0.9rem;
+  background: #b8924b;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+.copy-btn:active { transform: scale(0.98); }
+.copy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(24px);
+  background: #2a2520;
+  color: #fff;
+  padding: 0.8rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 100;
+  pointer-events: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  max-width: 90%;
+  text-align: center;
+}
+.copy-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.copy-toast.error { background: #9c2e1e; }
+
+/* Indicador de respuestas guardadas en la home */
+.day-card .day-num { position: relative; }
+.day-card.has-answers .day-num::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  background: #b8924b;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
 /* ============ Responsive small tweaks ============ */
 @media (max-width: 380px) {
   .hero-title { font-size: 1.5rem; }
