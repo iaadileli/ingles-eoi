@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1d4e89">
+<title>Inglés EOI · B1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button id="back" class="back" aria-label="Volver" hidden>‹</button>
+  <h1 id="topTitle">Inglés EOI · B1</h1>
+  <button id="reset" class="reset" aria-label="Reiniciar progreso" title="Reiniciar progreso">↺</button>
+</header>
+
+<main id="app"></main>
+
+<template id="tpl-home">
+  <section class="home">
+    <div class="hero">
+      <p class="hero-eyebrow">Plan de 21 días</p>
+      <p class="hero-title">Clasificación B1<br>EOI Madrid</p>
+      <p class="hero-date">Examen: 12 jun 2026</p>
+      <div class="progress-wrap">
+        <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+        <p class="progress-text"><span id="progressDone">0</span> de 21 días completados</p>
+      </div>
+    </div>
+
+    <h2 class="week-h">Semana 1 · Bases B1</h2>
+    <ul class="day-list" data-week="1"></ul>
+
+    <h2 class="week-h">Semana 2 · B1 sólido</h2>
+    <ul class="day-list" data-week="2"></ul>
+
+    <h2 class="week-h">Semana 3 · Speaking + repaso</h2>
+    <ul class="day-list" data-week="3"></ul>
+
+    <p class="footer-note">Pega tus respuestas en Claude Code para que te corrija con explicación.</p>
+  </section>
+</template>
+
+<template id="tpl-day">
+  <section class="day">
+    <div class="day-header">
+      <p class="eyebrow"><span id="dEyebrow"></span></p>
+      <h2 id="dTitle"></h2>
+      <p id="dPorque" class="porque"></p>
+    </div>
+
+    <div id="dBody"></div>
+
+    <button id="markDone" class="cta">Marcar día como completado</button>
+
+    <nav class="day-nav">
+      <a id="prevDay" class="day-nav-btn" href="#">‹ Anterior</a>
+      <a id="nextDay" class="day-nav-btn" href="#">Siguiente ›</a>
+    </nav>
+  </section>
+</template>
+
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
